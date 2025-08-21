@@ -1,12 +1,13 @@
 public class Radio {
 
-    //Требования к работе с радиостанциями
-    int currentStation;
+    private int currentStation;
+    private int currentVolume;
 
     public int getCurrentStation() {
         return currentStation;
     }
 
+    //Требования к работе с радиостанциями
     public void setCurrentStation(int newCurrentStation) {
         if (newCurrentStation < 0) {
             return;
@@ -20,7 +21,9 @@ public class Radio {
     public void next() {
         if (currentStation < 9) {
             currentStation++;
-        } else currentStation = 0;
+        } else {
+            currentStation = 0;
+        }
     }
 
     public void prev() {
@@ -30,20 +33,20 @@ public class Radio {
     }
 
     //Требования к работе с уровнем громкости звука
-    int currentVolume;
+
 
     public int getCurrentVolume() {
         return currentVolume;
     }
 
-    public void setCurrentVolume(int newCurrenVolume) {
-        if (newCurrenVolume < 0) {
+    public void setCurrentVolume(int newCurrentVolume) {
+        if (newCurrentVolume < 0) {
             return;
         }
-        if (newCurrenVolume > 100) {
+        if (newCurrentVolume > 100) {
             return;
         }
-        currentVolume = newCurrenVolume;
+        currentVolume = newCurrentVolume;
     }
 
     public void increaseVolume() {
