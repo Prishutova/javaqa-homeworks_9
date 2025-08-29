@@ -1,35 +1,65 @@
 public class Radio {
 
-    private int currentStation;
-    private int currentVolume;
+
+    private int maxCurrentStation;
+    private int minCurrentStation = 0;
+    private int currentStation = minCurrentStation;
+    private int maxCurrentVolume = 100;
+    private int minCurrentVolume = 0;
+    private int currentVolume = minCurrentVolume;
+
+
+    public Radio() {
+
+        this.maxCurrentStation = 9;
+    }
+
+    public Radio(int stationCount) {
+
+        this.maxCurrentStation = stationCount--;
+    }
+
+
+    public int getMaxCurrentStation() {
+
+        return maxCurrentStation;
+    }
+
+    public int getMinCurrentStation() {
+
+        return minCurrentStation;
+    }
 
     public int getCurrentStation() {
+
         return currentStation;
     }
 
     //Требования к работе с радиостанциями
     public void setCurrentStation(int newCurrentStation) {
-        if (newCurrentStation < 0) {
+        if (newCurrentStation < minCurrentStation) {
             return;
         }
-        if (newCurrentStation > 9) {
+        if (newCurrentStation > maxCurrentStation) {
             return;
         }
         currentStation = newCurrentStation;
     }
 
     public void next() {
-        if (currentStation < 9) {
+        if (currentStation < maxCurrentStation) {
             currentStation++;
         } else {
-            currentStation = 0;
+            currentStation = minCurrentStation;
         }
     }
 
     public void prev() {
-        if (currentStation > 0) {
+        if (currentStation > minCurrentStation) {
             currentStation--;
-        } else currentStation = 9;
+        } else {
+            currentStation = maxCurrentStation;
+        }
     }
 
     //Требования к работе с уровнем громкости звука
@@ -40,23 +70,23 @@ public class Radio {
     }
 
     public void setCurrentVolume(int newCurrentVolume) {
-        if (newCurrentVolume < 0) {
+        if (newCurrentVolume < minCurrentVolume) {
             return;
         }
-        if (newCurrentVolume > 100) {
+        if (newCurrentVolume > maxCurrentVolume) {
             return;
         }
         currentVolume = newCurrentVolume;
     }
 
     public void increaseVolume() {
-        if (currentVolume < 100) {
+        if (currentVolume < maxCurrentVolume) {
             currentVolume++;
         }
     }
 
     public void decreaseVolume() {
-        if (currentVolume > 0) {
+        if (currentVolume > minCurrentVolume) {
             currentVolume--;
         }
     }

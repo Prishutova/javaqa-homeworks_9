@@ -4,8 +4,26 @@ import org.junit.jupiter.api.Test;
 public class RadioTest {
 
     @Test
-    public void shouldSetStationLowerLimit() {
+    public void shouldSetDefault() {
         Radio radio = new Radio();
+
+        Assertions.assertEquals(9, radio.getMaxCurrentStation());
+    }
+
+    @Test
+    public void shouldSetStationCount() {
+        Radio radio = new Radio(30);
+
+        radio.setCurrentStation(29);
+
+        int expected = 29;
+        int actual = radio.getCurrentStation();
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSetZeroStationCount() {
+        Radio radio = new Radio(0);
 
         radio.setCurrentStation(0);
 
@@ -97,7 +115,7 @@ public class RadioTest {
     public void shouldNextStationAboveLimit() {
         Radio radio = new Radio();
 
-        radio.setCurrentStation(9);
+        radio.setCurrentStation(radio.getMaxCurrentStation());
         radio.next();
 
         int expected = 0;
@@ -109,7 +127,7 @@ public class RadioTest {
     public void shouldPrevStationBelowLimit() {
         Radio radio = new Radio();
 
-        radio.setCurrentStation(0);
+        radio.setCurrentStation(radio.getMinCurrentStation());
         radio.prev();
 
         int expected = 9;
